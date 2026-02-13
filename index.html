@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StepStyle Premium Footwear</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f4f4f4}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+nav a{color:white;margin:0 15px;text-decoration:none}
+.hero{padding:100px 20px;text-align:center;background:linear-gradient(45deg,#ff6b6b,#667eea);color:white}
+section{padding:60px 20px;text-align:center}
+.products{display:flex;justify-content:center;flex-wrap:wrap}
+.card{background:white;width:300px;margin:20px;border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);padding:15px}
+.card img{width:100%;border-radius:10px}
+button{padding:10px 20px;background:#ff6b6b;color:white;border:none;border-radius:5px;cursor:pointer}
+button:hover{opacity:0.9}
+
+.cart{position:fixed;top:0;right:0;width:350px;height:100%;
+background:white;box-shadow:-5px 0 20px rgba(0,0,0,0.2);
+padding:20px;overflow-y:auto}
+.cart h2{text-align:center}
+.cart-item{display:flex;justify-content:space-between;margin:10px 0}
+.remove{background:red;padding:5px 10px}
+.total{font-weight:bold;margin-top:20px}
+.footer{background:#111;color:white;padding:40px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>StepStyle Luxury Footwear</h1>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero">
+<h2>Step Into Elegance & Performance</h2>
+<p>Discover handcrafted premium footwear designed for comfort, durability, and unmatched style.</p>
+</div>
+
+<section id="products">
+<h2>Our Premium Collection</h2>
+<div class="products">
+
+<div class="card">
+<img src="images/sneakers.jpg">
+<h3>Classic Sneakers</h3>
+<p>Lightweight everyday sneakers built with breathable mesh and shock-absorbing sole.</p>
+<p><strong>₹2,999</strong></p>
+<button onclick="addToCart('Classic Sneakers',2999)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/loafers.jpg">
+<h3>Formal Loafers</h3>
+<p>Elegant leather loafers crafted for business and special occasions.</p>
+<p><strong>₹3,499</strong></p>
+<button onclick="addToCart('Formal Loafers',3499)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/trainers.jpg">
+<h3>Sport Trainers</h3>
+<p>Performance trainers designed for athletes seeking comfort and grip.</p>
+<p><strong>₹2,499</strong></p>
+<button onclick="addToCart('Sport Trainers',2499)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<h2>About StepStyle</h2>
+<p>
+StepStyle is a premium footwear brand committed to delivering superior craftsmanship and innovative design.
+Our shoes are engineered with cutting-edge materials and ergonomic precision to ensure maximum comfort and durability.
+We blend fashion with function to help you make a statement wherever you go.
+</p>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Email: support@stepstyle.com</p>
+<p>Phone: +91 98765 43210</p>
+</section>
+
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+<div class="total">Total: ₹<span id="total">0</span></div>
+</div>
+
+<div class="footer">
+<p>© 2026 StepStyle Premium Footwear | Designed for Excellence</p>
+</div>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+cart.push({name,price});
+renderCart();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+renderCart();
+}
+
+function renderCart(){
+let cartItems=document.getElementById("cart-items");
+cartItems.innerHTML="";
+let total=0;
+
+cart.forEach((item,index)=>{
+total+=item.price;
+cartItems.innerHTML+=`
+<div class="cart-item">
+${item.name} - ₹${item.price}
+<button class="remove" onclick="removeItem(${index})">X</button>
+</div>
+`;
+});
+
+document.getElementById("total").innerText=total;
+}
+</script>
+
+</body>
+</html>
